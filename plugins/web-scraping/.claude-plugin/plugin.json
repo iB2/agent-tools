@@ -1,0 +1,12 @@
+{
+  "name": "web-scraping",
+  "version": "0.1.0",
+  "description": "Get data off websites with the cheapest route that works, prove it against the screen, and keep it collecting on a schedule with change alerts.",
+  "author": {
+    "name": "iB2"
+  },
+  "homepage": "https://github.com/iB2/agent-tools/tree/main/plugins/web-scraping",
+  "repository": "https://github.com/iB2/agent-tools",
+  "license": "MIT",
+  "keywords": ["scraping", "crawler", "anti-bot", "monitoring", "price-tracking", "playwright", "curl_cffi"]
+}

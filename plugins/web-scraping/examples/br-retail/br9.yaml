@@ -1,0 +1,90 @@
+# The 9 Brazilian sites from the scoreboard thread, one source each.
+name: br9
+state: ./state
+pace: [3, 7]
+track: [price, name]
+rules:
+  price_drop_pct: 1
+  price_rise_pct: 1
+alerts:
+  command: python alert_to_file.py
+  on: [new, price_drop, price_rise, removed, returned, source_failed, source_recovered]
+
+sources:
+  - name: kabum
+    url: https://www.kabum.com.br/busca/notebook
+    rung: headers
+    min_records: 10
+    track: [price, sellerName]   # the featured seller can change, and the price with it
+    extract:
+      from: next_data
+      fields: {id: code, name: name, price: "offer.priceWithDiscount|priceWithDiscount"}
+      url_template: "https://www.kabum.com.br/produto/{code}/{friendlyName}"
+      keep: [price, oldPrice, available, sellerName, offer.endsAt]
+
+  - name: mercadolivre
+    url: https://lista.mercadolivre.com.br/notebook
+    rung: headed
+    min_records: 10
+    parser: parsers/mercadolivre.py   # JSON-LD price is the installment total, not the headline price
+
+  - name: americanas
+    url: https://www.americanas.com.br/busca/notebook
+    rung: browser
+    min_records: 5
+    parser: parsers/americanas.py
+
+  - name: casasbahia
+    url: https://www.casasbahia.com.br/
+    rung: headed
+    min_records: 10
+    track_removed: false   # showcases rotate per visit; a missing item is not a delisting
+    track: [price, available]
+    parser: parsers/casasbahia.py
+
+  - name: netshoes
+    url: https://www.netshoes.com.br/busca?q=tenis
+    rung: headed
+    min_records: 20
+    extract:
+      from: "window:__INITIAL_STATE__"
+      fields: {id: sku, name: name, price: salePrice, url: productSlug}
+      price_divisor: 100
+      url_base: https://www.netshoes.com.br
+      keep: [brand, listPrice, available]
+
+  - name: magalu
+    url: https://www.magazineluiza.com.br/busca/notebook/
+    rung: headed
+    min_records: 20
+    extract:
+      from: next_data
+
+  - name: azul
+    url: https://www.voeazul.com.br/content/home/home.model.br-pt.json   # the content JSON the home page loads
+    verify_url: https://www.voeazul.com.br/br/pt/home                     # the page a person sees it on
+    rung: tls
+    min_records: 3
+    extract:
+      from: body
+      items: ":items.root.:items.responsivegrid.:items.cardpromo-tickets.cardList[*]"
+      fields: {id: cardLink, name: title.label, price: price.price, url: cardLink}
+      keep: [subtitle, price.aboveLabel]
+
+  - name: centauro
+    urls:
+      - https://www.centauro.com.br/sitemap_1p3p_01.xml
+      - https://www.centauro.com.br/sitemap_1p3p_02.xml
+    rung: tls
+    max_rung: tls
+    min_records: 1000
+    track: [name]
+    extract: {from: sitemap}
+
+  - name: nike
+    url: https://www.nike.com.br/sitemap_produtos.xml
+    rung: tls
+    max_rung: tls
+    min_records: 1000
+    track: [lastmod]
+    extract: {from: sitemap}

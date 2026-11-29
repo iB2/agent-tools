@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "test": "npm run test:py && npm run test:presenter && npm run scrub",
-    "test:py": "python3 -m unittest discover -s plugins/voiced-deck/tests -p 'test_*.py'",
+    "test:py": "python3 -m unittest discover -s plugins/voiced-deck/tests -p 'test_*.py' && python3 -m unittest discover -s plugins/web-scraping/tests -p 'test_*.py'",
     "test:presenter": "node plugins/voiced-deck/tests/presenter/run.js",
     "test:sync": "python3 -I plugins/voiced-deck/tools/voiced-deck sync --deck plugins/voiced-deck/examples/demo/deck.html --script plugins/voiced-deck/examples/demo/script.md --performance plugins/voiced-deck/examples/demo/performance.json --browser",
     "scrub": "python3 -I scripts/scrub_check.py"
