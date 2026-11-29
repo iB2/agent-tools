@@ -9,3 +9,9 @@ __pycache__/
 **/audition/
 **/probe/
 shots/
+
+# web-scraping: monitor state, evidence and alerts stay with whoever runs them
+plugins/web-scraping/examples/*/state/
+plugins/web-scraping/examples/*/alerts/
+plugins/web-scraping/examples/*/*.log
+__pycache__/

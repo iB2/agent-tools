@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Tools for coding agents. One plugin per tool, each with a skill, its CLIs and a working demo.",
-    "version": "0.2.1"
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -17,8 +17,36 @@
         "name": "iB2"
       },
       "license": "MIT",
-      "keywords": ["slides", "deck", "presentation", "pitch", "tts", "voice", "podkst"],
+      "keywords": [
+        "slides",
+        "deck",
+        "presentation",
+        "pitch",
+        "tts",
+        "voice",
+        "podkst"
+      ],
       "category": "productivity"
+    },
+    {
+      "name": "web-scraping",
+      "source": "./plugins/web-scraping",
+      "description": "Get data off websites with the cheapest route that works, prove it against the screen, and keep it collecting on a schedule with change alerts.",
+      "version": "0.1.0",
+      "author": {
+        "name": "iB2"
+      },
+      "license": "MIT",
+      "keywords": [
+        "scraping",
+        "crawler",
+        "anti-bot",
+        "monitoring",
+        "price-tracking",
+        "playwright",
+        "curl_cffi"
+      ],
+      "category": "development"
     }
   ]
 }

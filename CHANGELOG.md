@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+web-scraping, the first release:
+
+- `ladder` climbs from a plain request to a headed real browser on each URL and logs every attempt with its verdict, anti-bot vendors and saved body.
+- `inspect` lists every structured source on a page (JSON calls, Next.js data, embedded state, script assignments, JSON-LD) and the records in each.
+- `monitor run` turns a YAML file into a routine without a model: SQLite history, events for new items, price drops and rises, removals, returns and broken sources, alerts by command or webhook, and a health file with exit codes.
+- `monitor verify` renders each source like a person sees it and checks the extracted prices against the screen.
+- The `br-retail` example monitors nine Brazilian retail and travel sites.
+
 ## 0.2.1
 
 voiced-deck:

@@ -4,6 +4,7 @@ Tools for coding agents. Each tool is a Claude Code plugin with a skill that tel
 
 | Tool | What it does |
 |---|---|
+| [web-scraping](plugins/web-scraping) | Gets data off websites with the cheapest route that works, from a plain request up to a real browser. Reads anti-bot blocks correctly, finds where the records live, checks the values against the screen, and turns the result into a monitor that runs on a schedule and alerts on new items, price drops and broken sources. |
 | [voiced-deck](plugins/voiced-deck) | Builds a keynote-grade, single-file HTML deck that presents itself. A natural pitch voice rendered through the [podkst](https://podkst.ai) Studio API drives every slide and build in sync. `pack-single` puts the voice inside the HTML, so one file plays anywhere. |
 
 ## Install
@@ -13,6 +14,7 @@ In Claude Code:
 ```
 /plugin marketplace add iB2/agent-tools
 /plugin install voiced-deck@agent-tools
+/plugin install web-scraping@agent-tools
 ```
 
 Then ask for what you want, for example "make a voiced pitch deck for this plan". The skill takes it from there.
